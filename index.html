@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Singapore Major - March 2026</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      background-image: url('https://images.pexels.com/photos/1325661/pexels-photo-1325661.jpeg');
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-black/60 text-white">
+  <div class="min-h-screen bg-gradient-to-b from-black/70 to-emerald-950/80 flex flex-col">
+    <!-- Header -->
+    <header class="px-4 pt-6 pb-4 sm:px-8">
+      <div class="max-w-4xl mx-auto">
+        <h1 class="text-center text-2xl sm:text-3xl font-semibold text-emerald-200 tracking-wide">
+          Singapore Major - March 2026
+        </h1>
+        <p class="text-center text-sm text-emerald-100/80 mt-1">
+          Laguna National &amp; Sentosa Serapong • 2 Players
+        </p>
+
+        <!-- Player names -->
+        <div class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="backdrop-blur bg-emerald-950/60 border border-emerald-500/40 rounded-xl px-3 py-2">
+            <label class="block text-xs uppercase tracking-wide text-emerald-200/80 mb-1">
+              Player 1
+            </label>
+            <input id="player1Name"
+                   class="w-full bg-transparent border border-emerald-500/40 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-amber-300"
+                   placeholder="Player 1 name" />
+          </div>
+          <div class="backdrop-blur bg-emerald-950/60 border border-emerald-500/40 rounded-xl px-3 py-2">
+            <label class="block text-xs uppercase tracking-wide text-emerald-200/80 mb-1">
+              Player 2
+            </label>
+            <input id="player2Name"
+                   class="w-full bg-transparent border border-emerald-500/40 rounded-lg px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-amber-300"
+                   placeholder="Player 2 name" />
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="flex-1 px-2 pb-32 sm:px-6">
+      <div class="max-w-5xl mx-auto space-y-4" id="roundsContainer">
+        <div id="bonusRoundPlaceholder">
+          
+        </div>
+      </div>
+
+      <!-- Bonus Round -->
+      <section id="bonusRoundCard"
+               class="max-w-2xl mx-auto mt-4 backdrop-blur bg-emerald-950/80 border border-amber-400/60 rounded-2xl shadow-lg overflow-hidden">
+        <div class="flex items-center justify-between px-4 py-3 bg-emerald-900/90 border-b border-amber-400/60">
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-amber-200">
+              Bonus Round – Player 1's best 9 vs Player 2's worst 9
+            </h2>
+            <p class="text-[11px] text-amber-100/80">
+              Computed from R1, R2 (front/back) and R3 (9 holes)
+            </p>
+          </div>
+        </div>
+        <div class="px-4 py-3">
+          <table class="min-w-full text-xs sm:text-sm text-center">
+            <thead>
+              <tr class="text-emerald-100/90">
+                <th class="px-2 py-1 text-left">Player</th>
+                <th class="px-2 py-1">Course</th>
+                <th class="px-2 py-1">Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="bg-emerald-900/70">
+                <td class="px-2 py-1 text-left font-semibold" id="bonusP1Name">Player 1</td>
+                <td class="px-2 py-1 text-emerald-100" id="bonusP1Course">–</td>
+                <td class="px-2 py-1 font-mono text-emerald-50" id="bonusP1Total">0</td>
+              </tr>
+              <tr class="bg-emerald-900/40">
+                <td class="px-2 py-1 text-left font-semibold" id="bonusP2Name">Player 2</td>
+                <td class="px-2 py-1 text-emerald-100" id="bonusP2Course">–</td>
+                <td class="px-2 py-1 font-mono text-emerald-50" id="bonusP2Total">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer totals -->
+    <footer class="fixed bottom-0 left-0 right-0 bg-emerald-950/95 border-t border-emerald-500/40 backdrop-blur">
+      <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+          <div class="text-base sm:text-lg text-emerald-100">
+            <span id="footerP1Name" class="font-semibold">Player 1</span>:
+            <span id="totalP1" class="font-mono text-amber-200">0</span>
+          </div>
+          <div class="text-base sm:text-lg text-emerald-100">
+            <span id="footerP2Name" class="font-semibold">Player 2</span>:
+            <span id="totalP2" class="font-mono text-amber-200">0</span>
+          </div>
+        </div>
+        <div class="text-sm sm:text-base text-amber-200 font-semibold text-right" id="winnerText">
+          &nbsp;
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Optional Firebase (fill config + uncomment if you want real-time sync)
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-database-compat.js"></script>
+  <script>
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_AUTH_DOMAIN",
+      databaseURL: "YOUR_DB_URL",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_BUCKET",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+  </script>
+  -->
+
+  <script>
+    // ---------- COURSE DATA ----------
+    const COURSES = {
+      masters18: {
+        label: "Laguna Masters (18)",
+        holes: 18,
+        par: [
+          4,5,4,4,3,4,5,3,4,  // 1-9
+          4,5,3,4,4,5,4,3,4   // 10-18
+        ]
+      },
+      classic18: {
+        label: "Laguna Classic (18)",
+        holes: 18,
+        par: [
+          4,4,5,3,4,4,3,4,5,  // 1-9
+          4,3,4,5,5,4,4,3,4   // 10-18
+        ]
+      },
+      serapong18: {
+        label: "Sentosa Serapong (18)",
+        holes: 18,
+        par: [
+          4,3,4,5,4,4,5,3,4,  // 1-9
+          4,4,5,4,3,4,4,3,5   // 10-18
+        ]
+      },
+      mastersFront9: {
+        label: "Masters Front 9",
+        holes: 9,
+        par: [4,5,4,4,3,4,5,3,4]
+      },
+      mastersBack9: {
+        label: "Masters Back 9",
+        holes: 9,
+        par: [4,5,3,4,4,5,4,3,4]
+      },
+      classicFront9: {
+        label: "Classic Front 9",
+        holes: 9,
+        par: [4,4,5,3,4,4,3,4,5]
+      },
+      classicBack9: {
+        label: "Classic Back 9",
+        holes: 9,
+        par: [4,3,4,5,5,4,4,3,4]
+      }
+    };
+
+    // ---------- ROUND CONFIG ----------
+    const ROUNDS = [
+      {
+        id: "round1",
+        title: "Round 1 - 18 Holes",
+        type: "18",
+        allowedCourses: ["masters18", "classic18", "serapong18"]
+      },
+      {
+        id: "round2",
+        title: "Round 2 - 18 Holes",
+        type: "18",
+        allowedCourses: ["masters18", "classic18", "serapong18"]
+      },
+      {
+        id: "round3",
+        title: "Round 3 - 9 Holes",
+        type: "9",
+        allowedCourses: ["mastersFront9", "mastersBack9", "classicFront9", "classicBack9"]
+      },
+      {
+        id: "round4",
+        title: "Round 4 - Grand Finale - 18 Holes",
+        type: "18",
+        allowedCourses: ["masters18", "classic18", "serapong18"]
+      }
+    ];
+
+    // ---------- STATE ----------
+    const state = {
+      player1Name: "Player 1",
+      player2Name: "Player 2",
+      rounds: {}
+    };
+
+    ROUNDS.forEach(r => {
+      const holes = (r.type === "18") ? 18 : 9;
+      state.rounds[r.id] = {
+        courseKey: r.allowedCourses[0],
+        scoresP1: Array(holes).fill(""),
+        scoresP2: Array(holes).fill("")
+      };
+    });
+
+    // ---------- BUILD UI ----------
+    function buildRoundsUI() {
+      const container = document.getElementById("roundsContainer");
+      container.innerHTML = "";
+
+      ROUNDS.forEach(round => {
+        const card = document.createElement("section");
+        const baseCardClasses = "backdrop-blur bg-emerald-950/70 border border-emerald-500/40 rounded-2xl shadow-lg overflow-hidden";
+
+        // narrower for 9-hole rounds
+        if (round.type === "9") {
+          card.className = baseCardClasses + " max-w-2xl mx-auto";
+        } else {
+          card.className = baseCardClasses + " max-w-5xl mx-auto";
+        }
+        const header = document.createElement("div");
+        header.className = "flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-4 py-3 bg-emerald-900/80 border-b border-emerald-500/40";
+        header.innerHTML = `
+          <div>
+            <h2 class="text-sm sm:text-base font-semibold text-emerald-100">${round.title}</h2>
+            <p class="text-[11px] text-emerald-200/80">Select course, enter scores, use reset/random as needed</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <select data-round="${round.id}"
+                    class="course-select bg-emerald-950/80 border border-emerald-500/60 text-xs rounded-lg px-2 py-1 text-emerald-100 focus:outline-none focus:ring-1 focus:ring-amber-300">
+              ${round.allowedCourses.map(key => `
+                <option value="${key}">${COURSES[key].label}</option>
+              `).join("")}
+            </select>
+            <button data-round="${round.id}" class="reset-btn text-[11px] px-2 py-1 rounded-md border border-emerald-400/70 text-emerald-100 hover:bg-emerald-800/80">
+              Reset
+            </button>
+            <button data-round="${round.id}" class="random-btn text-[11px] px-2 py-1 rounded-md border border-amber-400/80 text-amber-200 hover:bg-amber-500/20">
+              Random
+            </button>
+          </div>
+        `;
+        card.appendChild(header);
+
+        const body = document.createElement("div");
+        body.className = "px-2 sm:px-4 py-3 overflow-x-auto";
+
+        const table = document.createElement("table");
+        table.className = "min-w-full text-[11px] sm:text-xs text-center";
+        table.dataset.round = round.id;
+
+        const thead = document.createElement("thead");
+        const headRow = document.createElement("tr");
+        headRow.className = "text-emerald-100/90";
+
+        if (round.type === "18") {
+          let headerHtml = `<th class="px-1 py-1 text-left">Hole</th>`;
+          for (let i = 1; i <= 9; i++) {
+            headerHtml += `<th class="px-0.5 py-1 w-8 sm:w-10">${i}</th>`;
+          }
+          headerHtml += `<th class="px-1 py-1 w-10">OUT</th>`;
+          headerHtml += `<th class="px-0.5 py-1 w-2"></th>`;
+          for (let i = 10; i <= 18; i++) {
+            headerHtml += `<th class="px-0.5 py-1 w-8 sm:w-10">${i}</th>`;
+          }
+          headerHtml += `<th class="px-1 py-1 w-10">IN</th>`;
+          headerHtml += `<th class="px-1 py-1 w-12">TOTAL</th>`;
+          headRow.innerHTML = headerHtml;
+        } else {
+          table.className = "w-auto text-[11px] sm:text-xs text-center mx-auto";
+          let headerHtml = `<th class="px-1 py-1 text-left">Hole</th>`;
+        for (let i = 1; i <= 9; i++) {
+          headerHtml += `<th class="px-0.5 py-1 w-8 sm:w-10">${i}</th>`;
+        }
+        headerHtml += `<th class="px-1 py-1 w-12">TOTAL</th>`;
+        headRow.innerHTML = headerHtml;
+        }
+
+        thead.appendChild(headRow);
+
+        const tbody = document.createElement("tbody");
+
+        // Par row
+        const parRow = document.createElement("tr");
+        parRow.className = "bg-emerald-900/70 text-emerald-200";
+        if (round.type === "18") {
+          let rowHtml = `<td class="px-1 py-1 text-left font-semibold">Par</td>`;
+          for (let i = 0; i < 9; i++) {
+            rowHtml += `<td class="px-0.5 py-1 par-cell" data-part="front" data-index="${i}"></td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-semibold par-out">0</td>`;
+          rowHtml += `<td class="px-0.5 py-1"></td>`;
+          for (let i = 9; i < 18; i++) {
+            rowHtml += `<td class="px-0.5 py-1 par-cell" data-part="back" data-index="${i}"></td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-semibold par-in">0</td>`;
+          rowHtml += `<td class="px-1 py-1 font-semibold par-total">0</td>`;
+          parRow.innerHTML = rowHtml;
+        } else {
+          let rowHtml = `<td class="px-1 py-1 text-left font-semibold">Par</td>`;
+          for (let i = 0; i < 9; i++) {
+            rowHtml += `<td class="px-0.5 py-1 par-cell" data-part="nine" data-index="${i}"></td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-semibold par-total">0</td>`;
+          parRow.innerHTML = rowHtml;
+        }
+        tbody.appendChild(parRow);
+
+        // Player 1 row
+        const p1Row = document.createElement("tr");
+        p1Row.className = "bg-emerald-950/60";
+        if (round.type === "18") {
+          let rowHtml = `<td class="px-1 py-1 text-left text-emerald-100 font-semibold player1-label">P1</td>`;
+          for (let i = 0; i < 9; i++) {
+            rowHtml += `
+              <td class="px-0.5 py-0.5">
+                <input type="number" min="1"
+                       class="score-input w-8 sm:w-10 bg-emerald-900/80 border border-emerald-500/40 rounded-md px-1 py-0.5 text-[11px] sm:text-xs text-center text-emerald-50 focus:outline-none focus:ring-1 focus:ring-amber-300"
+                       data-round="${round.id}" data-player="p1" data-hole="${i}">
+              </td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p1-out">0</td>`;
+          rowHtml += `<td class="px-0.5 py-1"></td>`;
+          for (let i = 9; i < 18; i++) {
+            rowHtml += `
+              <td class="px-0.5 py-0.5">
+                <input type="number" min="1"
+                       class="score-input w-8 sm:w-10 bg-emerald-900/80 border border-emerald-500/40 rounded-md px-1 py-0.5 text-[11px] sm:text-xs text-center text-emerald-50 focus:outline-none focus:ring-1 focus:ring-amber-300"
+                       data-round="${round.id}" data-player="p1" data-hole="${i}">
+              </td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p1-in">0</td>`;
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p1-total">0</td>`;
+          p1Row.innerHTML = rowHtml;
+        } else {
+          let rowHtml = `<td class="px-1 py-1 text-left text-emerald-100 font-semibold player1-label">P1</td>`;
+          for (let i = 0; i < 9; i++) {
+            rowHtml += `
+              <td class="px-0.5 py-0.5">
+                <input type="number" min="1"
+                       class="score-input w-8 sm:w-10 bg-emerald-900/80 border border-emerald-500/40 rounded-md px-1 py-0.5 text-[11px] sm:text-xs text-center text-emerald-50 focus:outline-none focus:ring-1 focus:ring-amber-300"
+                       data-round="${round.id}" data-player="p1" data-hole="${i}">
+              </td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p1-total">0</td>`;
+          p1Row.innerHTML = rowHtml;
+        }
+        tbody.appendChild(p1Row);
+
+        // Player 2 row
+        const p2Row = document.createElement("tr");
+        p2Row.className = "bg-emerald-950/40";
+        if (round.type === "18") {
+          let rowHtml = `<td class="px-1 py-1 text-left text-emerald-100 font-semibold player2-label">P2</td>`;
+          for (let i = 0; i < 9; i++) {
+            rowHtml += `
+              <td class="px-0.5 py-0.5">
+                <input type="number" min="1"
+                       class="score-input w-8 sm:w-10 bg-emerald-900/80 border border-emerald-500/40 rounded-md px-1 py-0.5 text-[11px] sm:text-xs text-center text-emerald-50 focus:outline-none focus:ring-1 focus:ring-amber-300"
+                       data-round="${round.id}" data-player="p2" data-hole="${i}">
+              </td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p2-out">0</td>`;
+          rowHtml += `<td class="px-0.5 py-1"></td>`;
+          for (let i = 9; i < 18; i++) {
+            rowHtml += `
+              <td class="px-0.5 py-0.5">
+                <input type="number" min="1"
+                       class="score-input w-8 sm:w-10 bg-emerald-900/80 border border-emerald-500/40 rounded-md px-1 py-0.5 text-[11px] sm:text-xs text-center text-emerald-50 focus:outline-none focus:ring-1 focus:ring-amber-300"
+                       data-round="${round.id}" data-player="p2" data-hole="${i}">
+              </td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p2-in">0</td>`;
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p2-total">0</td>`;
+          p2Row.innerHTML = rowHtml;
+        } else {
+          let rowHtml = `<td class="px-1 py-1 text-left text-emerald-100 font-semibold player2-label">P2</td>`;
+          for (let i = 0; i < 9; i++) {
+            rowHtml += `
+              <td class="px-0.5 py-0.5">
+                <input type="number" min="1"
+                       class="score-input w-8 sm:w-10 bg-emerald-900/80 border border-emerald-500/40 rounded-md px-1 py-0.5 text-[11px] sm:text-xs text-center text-emerald-50 focus:outline-none focus:ring-1 focus:ring-amber-300"
+                       data-round="${round.id}" data-player="p2" data-hole="${i}">
+              </td>`;
+          }
+          rowHtml += `<td class="px-1 py-1 font-mono text-emerald-100 p2-total">0</td>`;
+          p2Row.innerHTML = rowHtml;
+        }
+        tbody.appendChild(p2Row);
+
+        table.appendChild(thead);
+        table.appendChild(tbody);
+        body.appendChild(table);
+        card.appendChild(body);
+        container.appendChild(card);
+
+        if (round.id === "round3") {
+          const bonus = document.getElementById("bonusRoundCard");
+          if (bonus) {
+            container.appendChild(bonus);
+          }
+        }
+
+      });
+    }
+
+    // ---------- PAR LOADING ----------
+    function loadParForRound(roundId) {
+      const roundConfig = ROUNDS.find(r => r.id === roundId);
+      const roundState = state.rounds[roundId];
+      const course = COURSES[roundState.courseKey];
+      if (!course) return;
+
+      const table = document.querySelector(`table[data-round="${roundId}"]`);
+      if (!table) return;
+
+      const parCells = table.querySelectorAll("td.par-cell");
+      const par = course.par;
+
+      if (roundConfig.type === "18") {
+        parCells.forEach(cell => {
+          const idx = Number(cell.dataset.index);
+          cell.textContent = par[idx] ?? "";
+        });
+        const parOut = par.slice(0, 9).reduce((a, b) => a + b, 0);
+        const parIn = par.slice(9, 18).reduce((a, b) => a + b, 0);
+        const parTotal = parOut + parIn;
+        table.querySelector(".par-out").textContent = parOut;
+        table.querySelector(".par-in").textContent = parIn;
+        table.querySelector(".par-total").textContent = parTotal;
+      } else {
+        parCells.forEach(cell => {
+          const idx = Number(cell.dataset.index);
+          cell.textContent = par[idx] ?? "";
+        });
+        const parTotal = par.slice(0, 9).reduce((a, b) => a + b, 0);
+        table.querySelector(".par-total").textContent = parTotal;
+      }
+    }
+
+    // ---------- ROUND TOTALS ----------
+    function updateRoundTotals(roundId) {
+      const roundConfig = ROUNDS.find(r => r.id === roundId);
+      const roundState = state.rounds[roundId];
+      const table = document.querySelector(`table[data-round="${roundId}"]`);
+      if (!table) return;
+
+      if (roundConfig.type === "18") {
+        const p1Out = roundState.scoresP1.slice(0, 9).reduce((a, v) => a + (Number(v) || 0), 0);
+        const p1In = roundState.scoresP1.slice(9, 18).reduce((a, v) => a + (Number(v) || 0), 0);
+        const p1Total = p1Out + p1In;
+        const p2Out = roundState.scoresP2.slice(0, 9).reduce((a, v) => a + (Number(v) || 0), 0);
+        const p2In = roundState.scoresP2.slice(9, 18).reduce((a, v) => a + (Number(v) || 0), 0);
+        const p2Total = p2Out + p2In;
+
+        table.querySelector(".p1-out").textContent = p1Out || 0;
+        table.querySelector(".p1-in").textContent = p1In || 0;
+        table.querySelector(".p1-total").textContent = p1Total || 0;
+        table.querySelector(".p2-out").textContent = p2Out || 0;
+        table.querySelector(".p2-in").textContent = p2In || 0;
+        table.querySelector(".p2-total").textContent = p2Total || 0;
+      } else {
+        const p1Total = roundState.scoresP1.reduce((a, v) => a + (Number(v) || 0), 0);
+        const p2Total = roundState.scoresP2.reduce((a, v) => a + (Number(v) || 0), 0);
+        table.querySelector(".p1-total").textContent = p1Total || 0;
+        table.querySelector(".p2-total").textContent = p2Total || 0;
+      }
+    }
+
+    // ---------- GLOBAL TOTALS & WINNER ----------
+    function computeTotals() {
+      let totalP1 = 0;
+      let totalP2 = 0;
+
+      ROUNDS.forEach(round => {
+        const rState = state.rounds[round.id];
+        rState.scoresP1.forEach(v => { const n = Number(v); if (n) totalP1 += n; });
+        rState.scoresP2.forEach(v => { const n = Number(v); if (n) totalP2 += n; });
+      });
+
+      document.getElementById("totalP1").textContent = totalP1 || 0;
+      document.getElementById("totalP2").textContent = totalP2 || 0;
+
+      const p1Name = state.player1Name || "Player 1";
+      const p2Name = state.player2Name || "Player 2";
+
+      let text = "";
+      // Check if all holes are filled
+      let allFilled = true;
+      ROUNDS.forEach(r => {
+        const scores = state.rounds[r.id];
+        if (scores.scoresP1.some(v => v === "" || v === null) ||
+            scores.scoresP2.some(v => v === "" || v === null)) {
+          allFilled = false;
+        }
+      });
+
+      if (allFilled) {
+        if (totalP1 < totalP2) {
+          text = `${p1Name} is the Singapore Major Champion`;
+        } else if (totalP2 < totalP1) {
+          text = `${p2Name} is the Singapore Major Champion`;
+        } else {
+          text = `The Singapore Major ends all square`;
+        }
+      } else {
+        if (totalP1 < totalP2) {
+          const diff = totalP2 - totalP1;
+          text = `${p1Name} leads by ${diff} stroke${diff === 1 ? "" : "s"}`;
+        } else if (totalP2 < totalP1) {
+          const diff = totalP1 - totalP2;
+          text = `${p2Name} leads by ${diff} stroke${diff === 1 ? "" : "s"}`;
+        } else {
+          text = "All square";
+        }
+      }
+      document.getElementById("winnerText").textContent = text || "";
+    }
+
+    // ---------- BONUS ROUND ----------
+    function updateBonusRound() {
+      const p1Name = state.player1Name || "Player 1";
+      const p2Name = state.player2Name || "Player 2";
+      document.getElementById("bonusP1Name").textContent = p1Name;
+      document.getElementById("bonusP2Name").textContent = p2Name;
+
+      // We use round1, round2 (front/back) and round3 (9 holes)
+      const segments = [];
+
+      function addSegment(label, scoresP1, scoresP2) {
+        const totalP1 = scoresP1.reduce((a, v) => a + (Number(v) || 0), 0);
+        const totalP2 = scoresP2.reduce((a, v) => a + (Number(v) || 0), 0);
+        segments.push({ label, totalP1, totalP2 });
+      }
+
+      const r1 = state.rounds["round1"];
+      const r2 = state.rounds["round2"];
+      const r3 = state.rounds["round3"];
+
+      if (r1) {
+        const c1 = COURSES[r1.courseKey];
+        const base1 = c1 ? c1.label.replace("(18)", "").trim() : "Round 1";
+        addSegment(`${base1} Front 9`, r1.scoresP1.slice(0, 9), r1.scoresP2.slice(0, 9));
+        addSegment(`${base1} Back 9`, r1.scoresP1.slice(9, 18), r1.scoresP2.slice(9, 18));
+      }
+      if (r2) {
+        const c2 = COURSES[r2.courseKey];
+        const base2 = c2 ? c2.label.replace("(18)", "").trim() : "Round 2";
+        addSegment(`${base2} Front 9`, r2.scoresP1.slice(0, 9), r2.scoresP2.slice(0, 9));
+        addSegment(`${base2} Back 9`, r2.scoresP1.slice(9, 18), r2.scoresP2.slice(9, 18));
+      }
+      if (r3) {
+        const c3 = COURSES[r3.courseKey];
+        const base3 = c3 ? c3.label : "Round 3 - 9 Holes";
+        addSegment(base3, r3.scoresP1.slice(0, 9), r3.scoresP2.slice(0, 9));
+      }
+
+      if (segments.length === 0) {
+        document.getElementById("bonusP1Course").textContent = "–";
+        document.getElementById("bonusP2Course").textContent = "–";
+        document.getElementById("bonusP1Total").textContent = "0";
+        document.getElementById("bonusP2Total").textContent = "0";
+        return;
+      }
+
+      // Player 1 best (lowest)
+      let bestSeg = null;
+      segments.forEach(seg => {
+        if (!bestSeg || (seg.totalP1 && seg.totalP1 < bestSeg.totalP1)) {
+          bestSeg = seg;
+        }
+      });
+
+      // Player 2 worst (highest)
+      let worstSeg = null;
+      segments.forEach(seg => {
+        if (!worstSeg || (seg.totalP2 && seg.totalP2 > worstSeg.totalP2)) {
+          worstSeg = seg;
+        }
+      });
+
+      if (bestSeg && bestSeg.totalP1) {
+        document.getElementById("bonusP1Course").textContent = bestSeg.label;
+        document.getElementById("bonusP1Total").textContent = bestSeg.totalP1;
+      } else {
+        document.getElementById("bonusP1Course").textContent = "–";
+        document.getElementById("bonusP1Total").textContent = "0";
+      }
+
+      if (worstSeg && worstSeg.totalP2) {
+        document.getElementById("bonusP2Course").textContent = worstSeg.label;
+        document.getElementById("bonusP2Total").textContent = worstSeg.totalP2;
+      } else {
+        document.getElementById("bonusP2Course").textContent = "–";
+        document.getElementById("bonusP2Total").textContent = "0";
+      }
+    }
+
+    // ---------- NAMES ----------
+    function syncNamesToUI() {
+      const p1 = state.player1Name || "Player 1";
+      const p2 = state.player2Name || "Player 2";
+      document.getElementById("footerP1Name").textContent = p1;
+      document.getElementById("footerP2Name").textContent = p2;
+      document.getElementById("bonusP1Name").textContent = p1;
+      document.getElementById("bonusP2Name").textContent = p2;
+
+      document.querySelectorAll(".player1-label").forEach(el => el.textContent = p1);
+      document.querySelectorAll(".player2-label").forEach(el => el.textContent = p2);
+    }
+
+    // ---------- FIREBASE HELPERS (OPTIONAL) ----------
+    function pushStateToFirebase() {
+      if (typeof firebase === "undefined") return;
+      firebase.database().ref("singaporeMajor2026").set(state);
+    }
+
+    function subscribeFirebase() {
+      if (typeof firebase === "undefined") return;
+      firebase.database().ref("singaporeMajor2026").on("value", snapshot => {
+        const val = snapshot.val();
+        if (!val) return;
+        Object.assign(state, val);
+
+        document.getElementById("player1Name").value = state.player1Name || "";
+        document.getElementById("player2Name").value = state.player2Name || "";
+        syncNamesToUI();
+
+        ROUNDS.forEach(round => {
+          const rState = state.rounds[round.id];
+          const select = document.querySelector(`select.course-select[data-round="${round.id}"]`);
+          if (select && rState.courseKey) select.value = rState.courseKey;
+          loadParForRound(round.id);
+
+          const table = document.querySelector(`table[data-round="${round.id}"]`);
+          if (!table) return;
+          const inputs = table.querySelectorAll("input.score-input");
+          inputs.forEach(input => {
+            const player = input.dataset.player;
+            const hole = Number(input.dataset.hole);
+            if (player === "p1") input.value = rState.scoresP1[hole] || "";
+            else input.value = rState.scoresP2[hole] || "";
+          });
+          updateRoundTotals(round.id);
+        });
+
+        computeTotals();
+        updateBonusRound();
+      });
+    }
+
+    // ---------- INIT ----------
+    document.addEventListener("DOMContentLoaded", () => {
+      buildRoundsUI();
+
+      // Initial par load
+      ROUNDS.forEach(r => loadParForRound(r.id));
+
+      const p1Input = document.getElementById("player1Name");
+      const p2Input = document.getElementById("player2Name");
+
+      p1Input.addEventListener("input", () => {
+        state.player1Name = p1Input.value.trim() || "Player 1";
+        syncNamesToUI();
+        updateBonusRound();
+        pushStateToFirebase();
+      });
+      p2Input.addEventListener("input", () => {
+        state.player2Name = p2Input.value.trim() || "Player 2";
+        syncNamesToUI();
+        updateBonusRound();
+        pushStateToFirebase();
+      });
+
+      syncNamesToUI();
+
+      // Course selection
+      document.querySelectorAll("select.course-select").forEach(sel => {
+        sel.addEventListener("change", () => {
+          const roundId = sel.dataset.round;
+          state.rounds[roundId].courseKey = sel.value;
+          loadParForRound(roundId);
+          updateRoundTotals(roundId);
+          updateBonusRound();
+          pushStateToFirebase();
+        });
+      });
+
+      // Score inputs
+      document.querySelectorAll("input.score-input").forEach(inp => {
+        inp.addEventListener("input", () => {
+          const roundId = inp.dataset.round;
+          const player = inp.dataset.player;
+          const hole = Number(inp.dataset.hole);
+          const val = inp.value;
+          if (player === "p1") state.rounds[roundId].scoresP1[hole] = val;
+          else state.rounds[roundId].scoresP2[hole] = val;
+          updateRoundTotals(roundId);
+          computeTotals();
+          updateBonusRound();
+          pushStateToFirebase();
+        });
+      });
+
+      // Reset buttons
+      document.querySelectorAll(".reset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const roundId = btn.dataset.round;
+          const roundConfig = ROUNDS.find(r => r.id === roundId);
+          const holes = (roundConfig.type === "18") ? 18 : 9;
+          state.rounds[roundId].scoresP1 = Array(holes).fill("");
+          state.rounds[roundId].scoresP2 = Array(holes).fill("");
+
+          const table = document.querySelector(`table[data-round="${roundId}"]`);
+          if (table) {
+            table.querySelectorAll("input.score-input").forEach(inp => inp.value = "");
+          }
+          updateRoundTotals(roundId);
+          computeTotals();
+          updateBonusRound();
+          pushStateToFirebase();
+        });
+      });
+
+      // Random buttons
+      document.querySelectorAll(".random-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const roundId = btn.dataset.round;
+          const roundConfig = ROUNDS.find(r => r.id === roundId);
+          const holes = (roundConfig.type === "18") ? 18 : 9;
+
+          for (let i = 0; i < holes; i++) {
+            const r1 = Math.floor(Math.random() * 6) + 2; // 2-7
+            const r2 = Math.floor(Math.random() * 6) + 2;
+            state.rounds[roundId].scoresP1[i] = r1;
+            state.rounds[roundId].scoresP2[i] = r2;
+          }
+
+          const table = document.querySelector(`table[data-round="${roundId}"]`);
+          if (table) {
+            table.querySelectorAll("input.score-input").forEach(inp => {
+              const player = inp.dataset.player;
+              const hole = Number(inp.dataset.hole);
+              if (player === "p1") inp.value = state.rounds[roundId].scoresP1[hole];
+              else inp.value = state.rounds[roundId].scoresP2[hole];
+            });
+          }
+
+          updateRoundTotals(roundId);
+          computeTotals();
+          updateBonusRound();
+          pushStateToFirebase();
+        });
+      });
+
+      computeTotals();
+      updateBonusRound();
+      // subscribeFirebase(); // uncomment if Firebase configured
+    });
+  </script>
+</body>
+</html>
